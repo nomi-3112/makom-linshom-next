@@ -1,7 +1,9 @@
+/* דף ההרשמה ל-IN/OUT, מחזור ינואר: דף נחיתה מרווח, עם כפתור הרשמה כבר בפתיחה */
+
 .page {
   min-height: 100svh;
   background: var(--color-background);
-  padding: 12px 12px 40px;
+  padding-bottom: 24px;
 }
 
 .wrap {
@@ -9,194 +11,316 @@
   margin: 0 auto;
 }
 
-.card {
-  border-radius: 28px;
-  padding: 26px 22px;
-  margin-bottom: 12px;
-}
-
+/* ---------- פתיחה ---------- */
 .hero {
-  padding-top: 30px;
   text-align: center;
-  background: radial-gradient(circle at 100% 0%, #e4decc 0%, #efeee9 45%);
+  padding: 34px 24px 44px;
+  background: radial-gradient(120% 70% at 100% 0%, #e4decc 0%, var(--color-background) 62%);
 }
 
 .pill {
   display: inline-block;
   background: #fff;
   border-radius: 30px;
-  padding: 6px 14px;
-  font-size: 13px;
+  padding: 7px 16px;
+  font-size: 15px;
   font-weight: 500;
   color: var(--color-primary);
   box-shadow: 0 1px 10px -4px rgba(0, 0, 0, 0.15);
 }
 
-.title {
+.pill::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-secondary);
+  margin-left: 8px;
+  vertical-align: 1px;
+}
+
+.logo {
   display: flex;
   justify-content: center;
   line-height: 0;
-  margin: 14px 0 4px;
+  margin: 26px 0;
+}
+
+/* הכותרת בצבע של OUT בלוגו, והשורה השנייה בירוק ובאותו גודל */
+.title,
+.title2 {
+  font-family: var(--font-display);
+  font-size: 33px;
+  line-height: 1.28;
+  font-weight: 900;
+  text-wrap: balance;
+}
+
+.title {
+  color: #a5704c;
+}
+
+.title2 {
+  margin-top: 16px;
+  color: var(--color-primary);
 }
 
 .subtitle {
+  margin-top: 30px;
   font-family: var(--font-display);
-  font-size: 24px;
+  font-size: 22px;
   font-weight: 700;
   color: var(--color-foreground);
-  margin-bottom: 14px;
 }
 
-.lead {
-  font-size: 16px;
-  line-height: 1.65;
-  font-weight: 300;
+.cta,
+.sticky a {
+  display: block;
+  width: 100%;
+  text-align: center;
+  text-decoration: none;
+  border-radius: 999px;
+  padding: 18px 20px;
+  font-weight: 700;
+  font-size: 19px;
+  color: #2a2a2a;
+  background: linear-gradient(90deg, #f7c75f, #eea942);
+  box-shadow: 0 10px 24px -12px rgba(190, 130, 30, 0.7);
+  transition: transform 0.2s ease;
+}
+
+.cta:hover,
+.sticky a:hover {
+  transform: translateY(-2px);
+}
+
+.heroCta {
+  margin-top: 32px;
+}
+
+.reassure {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: 14px;
+  font-size: 15px;
+  font-weight: 500;
   color: #3a3a3a;
 }
 
-/* המסלול: נקודה, קו, נקודה */
-.route {
-  background: #f6f2ea;
-  padding-bottom: 6px;
-  box-shadow: 0 1px 10px -4px rgba(0, 0, 0, 0.15);
-}
-
-.step {
-  position: relative;
-  padding-right: 36px;
-  padding-bottom: 22px;
-}
-
-.step::before {
+.reassure span::before {
   content: "";
-  position: absolute;
-  right: 9px;
-  top: 26px;
-  bottom: -2px;
-  width: 2px;
-  background: linear-gradient(var(--color-primary), var(--color-secondary));
-}
-
-.step:last-child::before {
-  display: none;
-}
-
-.dot {
-  position: absolute;
-  right: 0;
-  top: 4px;
-  width: 20px;
-  height: 20px;
+  display: inline-block;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
-  background: var(--color-primary);
-  border: 5px solid #f6f2ea;
-  box-shadow: 0 0 0 2px var(--color-primary);
+  background: var(--color-secondary);
+  margin-left: 7px;
+  vertical-align: 2px;
 }
 
-.stepTitle {
+/* ---------- פסקת פתיחה ---------- */
+.about {
+  text-align: center;
+  padding: 48px 28px;
+}
+
+.about::before {
+  content: "";
+  display: block;
+  width: 44px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--color-secondary);
+  margin: 0 auto 26px;
+  opacity: 0.7;
+}
+
+.about p {
+  font-size: 19px;
+  line-height: 1.85;
+  color: #3a3a3a;
+}
+
+/* ---------- התיבות ---------- */
+.boxes {
+  padding: 8px 18px;
+}
+
+.boxesTitle {
+  text-align: center;
   font-family: var(--font-display);
-  font-size: 20px;
+  font-size: 28px;
   font-weight: 700;
+  margin-bottom: 26px;
+  color: var(--color-foreground);
+}
+
+.box {
+  background: #fff;
+  border-radius: 28px;
+  padding: 26px 24px;
+  margin-bottom: 18px;
+  box-shadow: 0 2px 18px -10px rgba(0, 0, 0, 0.22);
+}
+
+.boxHead {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.icon {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: hsl(140 20% 32% / 0.12);
+}
+
+.iconTerra {
+  background: hsl(24 40% 55% / 0.16);
+}
+
+.boxTitle {
+  font-family: var(--font-display);
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 1.25;
   color: var(--color-primary);
+}
+
+.boxTitle small {
+  display: block;
+  font-family: var(--font-sans, inherit);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--color-secondary);
+  margin-top: 3px;
+}
+
+.boxText {
+  margin-top: 16px;
+  font-size: 17.5px;
+  line-height: 1.75;
+  color: var(--color-foreground);
+}
+
+.boxText + .boxText {
+  margin-top: 10px;
+}
+
+.need {
+  display: block;
+  margin-top: 20px;
+  background: #f6f2ea;
+  border-radius: 18px;
+  padding: 14px 16px;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.need strong {
+  display: block;
+  color: var(--color-primary);
+  font-weight: 700;
+  font-size: 15.5px;
   margin-bottom: 2px;
 }
 
-.date {
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--color-secondary);
-  margin-bottom: 8px;
+/* ---------- ללא עלות ---------- */
+.free {
+  margin-top: 30px;
+  padding: 44px 24px;
+  text-align: center;
+  background: #f6f2ea;
 }
 
-.stepText {
-  font-size: 15px;
-  line-height: 1.6;
-  font-weight: 300;
-  color: var(--color-foreground);
+.free p {
+  font-family: var(--font-display);
+  font-size: 34px;
+  font-weight: 900;
+  line-height: 1.15;
+  color: var(--color-primary);
 }
 
-.chip {
-  display: inline-block;
-  margin-top: 10px;
-  background: #fff;
-  border-radius: 20px;
-  padding: 6px 12px;
-  font-size: 13px;
-  font-weight: 500;
-}
-
-.stepLast .dot {
-  background: var(--color-secondary);
-  box-shadow: 0 0 0 2px var(--color-secondary);
-}
-
-.stepLast .stepTitle {
-  color: var(--color-secondary);
-}
-
-.partner {
-  border: 1.5px dashed var(--color-secondary);
-  border-radius: 26px;
-  padding: 18px 20px;
-  margin-bottom: 12px;
-  font-size: 15px;
-  line-height: 1.65;
-  color: var(--color-foreground);
-}
-
-.partner strong {
-  color: var(--color-secondary);
-  font-weight: 600;
-}
-
+/* ---------- הטופס ---------- */
 .formCard {
+  margin: 30px 14px 0;
   border-radius: 32px;
-  padding: 28px 20px 22px;
+  padding: 38px 22px 28px;
   color: #fff;
   background: radial-gradient(circle at 100% 0%, #88886a, hsl(140 22% 22%) 70%);
+  scroll-margin-top: 16px;
 }
 
 .formTitle {
   text-align: center;
   font-family: var(--font-display);
-  font-size: 26px;
+  font-size: 30px;
   font-weight: 700;
-  margin-bottom: 16px;
+  line-height: 1.2;
+  margin-bottom: 8px;
+}
+
+.formDate {
+  text-align: center;
+  font-size: 19px;
+  font-weight: 500;
+  margin-bottom: 26px;
+  opacity: 0.95;
 }
 
 .formText {
   text-align: center;
   font-size: 16px;
   line-height: 1.6;
-  margin: -6px 0 18px;
+  margin: 4px 0 18px;
   opacity: 0.9;
 }
-
 
 .footer {
   display: flex;
   justify-content: center;
-  padding-top: 22px;
+  padding: 34px 0 40px;
 }
 
-/* "כל המסלול ללא עלות": קלף נפרד ובולט לפני הטופס */
-.free {
-  text-align: center;
-  background: radial-gradient(circle at 100% 0%, #e4decc 0%, #efeee9 55%);
-  border: 1.5px solid hsl(140 20% 32% / 0.35);
+/* ---------- כפתור צמוד לתחתית ---------- */
+.sticky {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 40;
+  padding: 12px 16px calc(14px + env(safe-area-inset-bottom));
+  background: rgba(248, 245, 239, 0.94);
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+  backdrop-filter: blur(6px);
+  transform: translateY(110%);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.25s ease, opacity 0.25s ease;
 }
 
-.freeTitle {
-  font-family: var(--font-display);
-  font-size: 30px;
-  font-weight: 900;
-  line-height: 1.15;
-  color: var(--color-primary);
-  margin-bottom: 6px;
+.sticky[data-show="true"] {
+  transform: none;
+  opacity: 1;
+  pointer-events: auto;
 }
 
-.freeText {
-  font-size: 16px;
-  line-height: 1.6;
-  color: var(--color-foreground);
+.sticky a {
+  max-width: 440px;
+  margin: 0 auto;
+  padding: 15px 18px;
+  font-size: 18px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sticky,
+  .cta,
+  .sticky a {
+    transition: none;
+  }
 }

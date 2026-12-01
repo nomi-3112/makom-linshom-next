@@ -24,10 +24,10 @@ async function notifyByEmail(name: string, phone: string, email: string, nextRou
     from: "מקום לנשום <idan@makom-linshom.com>",
     to: NOTIFY,
     replyTo: email,
-    subject: nextRound ? `IN/OUT, רשימה לסבב הבא: ${name}` : `הרשמה ל-IN/OUT: ${name}`,
+    subject: nextRound ? `IN/OUT, רשימה לסבב הבא: ${name}` : `הרשמה למחזור ינואר של IN/OUT: ${name}`,
     text: nextRound
-      ? `מישהו השאיר פרטים לסבב הבא של אתגר ההרגלים (ההרשמה לסבב הנוכחי סגורה):\n\nשם: ${name}\nטלפון: ${phone}\nמייל: ${email}`
-      : `הרשמה חדשה לשבוע ההכנה של אתגר ההרגלים:\n\nשם: ${name}\nטלפון: ${phone}\nמייל: ${email}`,
+      ? `מישהו השאיר פרטים לסבב הבא של אתגר ההרגלים (ההרשמה למחזור ינואר סגורה):\n\nשם: ${name}\nטלפון: ${phone}\nמייל: ${email}`
+      : `הרשמה חדשה למחזור ינואר של אתגר ההרגלים:\n\nשם: ${name}\nטלפון: ${phone}\nמייל: ${email}`,
   });
   if (error) throw error;
 }
@@ -59,8 +59,9 @@ export async function POST(request: Request) {
   }
 
   // מספיק שאחד מהשניים הצליח כדי שההרשמה לא תלך לאיבוד
-  // בגיליון מסמנים את מי שנרשם לסבב הבא בתחילת השם, כדי שלא יתערבב עם משתתפי הסבב הנוכחי
-  const sheetName = nextRound ? `[סבב הבא] ${name}` : name;
+  // הלשונית הראשית בגיליון שייכת למשתתפי פיילוט 2. כל ההרשמות מעכשיו (מחזור ינואר, ומי שישאיר פרטים
+  // אחרי שההרשמה לינואר תיסגר) מקבלות את הסימון, וסקריפט הגיליון מעביר אותן ללשונית "סבב הבא - מתעניינים"
+  const sheetName = `[סבב הבא] ${name}`;
   const [sheet, mail] = await Promise.allSettled([
     addToSheet(sheetName, phone, email),
     notifyByEmail(name, phone, email, nextRound),

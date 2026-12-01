@@ -1,5 +1,9 @@
-// ההרשמה לסבב הנוכחי של IN/OUT (פיילוט 2) נסגרת במוצאי שבת 21.11.2026 ב-22:00 שעון ישראל.
-// אחרי השעה הזאת הדף מציג הודעת סגירה וטופס להשארת פרטים לסבב הבא.
-export const SIGNUP_CLOSES_AT = new Date("2026-11-21T22:00:00+02:00");
+// ההרשמה למחזור ינואר של IN/OUT פתוחה. ימי ההכנה מתחילים ביום ראשון 27.12.2026.
+// אין עדיין מועד סגירה. כשיוחלט, לשים כאן תאריך (למשל new Date("2026-12-26T22:00:00+02:00")),
+// ומהרגע הזה הדף יציג הודעת סגירה וטופס להשארת פרטים לסבב הבא.
+export const SIGNUP_CLOSES_AT = null as Date | null;
 
-export const isSignupClosed = (now: Date = new Date()) => now >= SIGNUP_CLOSES_AT;
+export const isSignupClosed = (now: Date = new Date()) => {
+  const closesAt = SIGNUP_CLOSES_AT;
+  return closesAt !== null && now.getTime() >= closesAt.getTime();
+};

@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
-const WHATSAPP_GROUP_URL = "https://chat.whatsapp.com/GscBoPMAr0CK0M8HjCNQDx";
+// קבוצת הוואטסאפ של מחזור ינואר
+const WHATSAPP_GROUP_URL = "https://chat.whatsapp.com/BwPfF8jCBR4HNOTqMeiXWw";
 const IDAN_WHATSAPP_URL = "https://wa.me/972507341685";
 
 // nextRound: ההרשמה לסבב הנוכחי נסגרה, הטופס אוסף פרטים לסבב הבא
@@ -14,6 +15,7 @@ const PrepWeekSignupForm = ({ nextRound = false }: { nextRound?: boolean }) => {
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [savedForNext, setSavedForNext] = useState(nextRound);
   const [errorText, setErrorText] = useState("");
+  const [popupOpen, setPopupOpen] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -35,8 +37,11 @@ const PrepWeekSignupForm = ({ nextRound = false }: { nextRound?: boolean }) => {
         throw new Error(data.error || "שליחה נכשלה");
       }
       // אם ההרשמה נסגרה בזמן שהדף היה פתוח, השרת רושם לסבב הבא
-      setSavedForNext(nextRound || data.round === "next");
+      const forNext = nextRound || data.round === "next";
+      setSavedForNext(forNext);
       setStatus("success");
+      // חלון קופץ עם ההזמנה לקבוצה, כדי שאף אחד לא יפספס אותה
+      if (!forNext) setPopupOpen(true);
     } catch (err) {
       setStatus("error");
       setErrorText(err instanceof Error ? err.message : "שליחה נכשלה, נסו שוב");
@@ -69,26 +74,30 @@ const PrepWeekSignupForm = ({ nextRound = false }: { nextRound?: boolean }) => {
 
   if (status === "success") {
     return (
-      <div className="text-center space-y-5" role="status">
-        <p className="text-base leading-relaxed">
-          נרשמת. שבוע ההכנה מתחיל ביום ראשון 22.11 בבוקר, וכל התוכן יגיע בקבוצת הוואטסאפ.
-        </p>
-        <a
-          href={WHATSAPP_GROUP_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={goldButton}
-          style={goldStyle}
-        >
-          הצטרפות לקבוצה
-        </a>
-        <p className="text-sm opacity-85">
-          יש שאלה? אפשר לכתוב לעידן ישירות{" "}
-          <a href={IDAN_WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="underline">
-            בוואטסאפ
+      <>
+        <div className="text-center space-y-5" role="status">
+          <p className="text-base leading-relaxed">
+            נרשמת למחזור ינואר. ימי ההכנה מתחילים ביום ראשון 27.12, וכל התכנים יגיעו בקבוצת הוואטסאפ של
+            האתגר.
+          </p>
+          <a
+            href={WHATSAPP_GROUP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={goldButton}
+            style={goldStyle}
+          >
+            הצטרפות לקבוצת הוואטסאפ
           </a>
-        </p>
-      </div>
+          <p className="text-sm opacity-85">
+            יש שאלה? אפשר לכתוב לעידן ישירות{" "}
+            <a href={IDAN_WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="underline">
+              בוואטסאפ
+            </a>
+          </p>
+        </div>
+        {popupOpen && <JoinGroupPopup onClose={() => setPopupOpen(false)} />}
+      </>
     );
   }
 
@@ -169,6 +178,84 @@ const PrepWeekSignupForm = ({ nextRound = false }: { nextRound?: boolean }) => {
         </a>
       </p>
     </form>
+  );
+};
+
+// חלון שקופץ מיד אחרי ההרשמה: מאשר אותה ומזמין להצטרף לקבוצת הוואטסאפ
+const JoinGroupPopup = ({ onClose }: { onClose: () => void }) => {
+  const joinRef = useRef<HTMLAnchorElement>(null);
+
+  useEffect(() => {
+    joinRef.current?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    document.addEventListener("keydown", onKey);
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [onClose]);
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4"
+      style={{ background: "rgba(30, 32, 28, 0.55)" }}
+      onClick={onClose}
+    >
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="join-popup-title"
+        className="relative w-full max-w-[400px] rounded-[30px] bg-white px-6 pt-9 pb-7 text-center shadow-2xl"
+        style={{ color: "var(--color-foreground)" }}
+        onClick={(e) => e.stopPropagation()}
+      >
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="סגירה"
+          className="absolute top-3.5 left-4 grid h-9 w-9 place-items-center rounded-full text-base"
+          style={{ background: "#f6f2ea", color: "#3a3a3a" }}
+        >
+          ✕
+        </button>
+        <div
+          className="mx-auto mb-4 grid h-[60px] w-[60px] place-items-center rounded-full"
+          style={{ background: "hsl(140 20% 32% / 0.12)" }}
+          aria-hidden="true"
+        >
+          <svg width="28" height="28" viewBox="0 0 16 16">
+            <path d="M3 8.5l3.2 3L13 4.8" fill="none" stroke="#41624c" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </div>
+        <h2 id="join-popup-title" className="mb-3.5 text-[28px] font-bold leading-tight" style={{ fontFamily: "var(--font-display)" }}>
+          נרשמת למחזור ינואר
+        </h2>
+        <p className="mb-2 text-[17px] leading-relaxed">ימי ההכנה מתחילים ביום ראשון 27.12.</p>
+        <p className="text-[17px] leading-relaxed">
+          כל התכנים יגיעו בקבוצת הוואטסאפ של האתגר, ולכן חשוב להצטרף אליה עכשיו.
+        </p>
+        <a
+          ref={joinRef}
+          href={WHATSAPP_GROUP_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-6 mb-3.5 block rounded-full px-4 py-4 text-lg font-bold text-white"
+          style={{ background: "#25a65a" }}
+        >
+          הצטרפות לקבוצת הוואטסאפ
+        </a>
+        <p className="text-sm opacity-85">
+          יש שאלה? אפשר לכתוב לעידן ישירות{" "}
+          <a href={IDAN_WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="underline">
+            בוואטסאפ
+          </a>
+        </p>
+      </div>
+    </div>
   );
 };
 
