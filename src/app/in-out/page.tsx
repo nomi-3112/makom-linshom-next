@@ -28,15 +28,15 @@ const icons = {
   ),
   phone: (
     <>
-      <rect x="4.2" y="1.8" width="7.6" height="12.4" rx="1.8" fill="none" stroke="#41624c" strokeWidth="1.7" />
-      <path d="M6.6 11.6h2.8" stroke="#41624c" strokeWidth="1.7" strokeLinecap="round" />
+      <rect x="4.2" y="1.8" width="7.6" height="12.4" rx="1.8" fill="none" stroke="#ba835e" strokeWidth="1.7" />
+      <path d="M6.6 11.6h2.8" stroke="#ba835e" strokeWidth="1.7" strokeLinecap="round" />
     </>
   ),
   group: (
     <>
-      <circle cx="5.5" cy="6" r="2.3" fill="none" stroke="#ba835e" strokeWidth="1.7" />
-      <circle cx="11" cy="6" r="2.3" fill="none" stroke="#ba835e" strokeWidth="1.7" />
-      <path d="M1.5 13.5c.6-2.3 2.1-3.5 4-3.5s3.4 1.2 4 3.5M8.5 11.2c.6-.8 1.5-1.2 2.5-1.2 1.9 0 3.4 1.2 4 3.5" fill="none" stroke="#ba835e" strokeWidth="1.7" strokeLinecap="round" />
+      <circle cx="5.5" cy="6" r="2.3" fill="none" stroke="#41624c" strokeWidth="1.7" />
+      <circle cx="11" cy="6" r="2.3" fill="none" stroke="#41624c" strokeWidth="1.7" />
+      <path d="M1.5 13.5c.6-2.3 2.1-3.5 4-3.5s3.4 1.2 4 3.5M8.5 11.2c.6-.8 1.5-1.2 2.5-1.2 1.9 0 3.4 1.2 4 3.5" fill="none" stroke="#41624c" strokeWidth="1.7" strokeLinecap="round" />
     </>
   ),
   check: <path d="M3 8.5l3.2 3L13 4.8" fill="none" stroke="#41624c" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />,
@@ -94,7 +94,7 @@ export default async function InOutPage({
             <InOutLogo size={150} />
           </div>
           <h1 className={s.title}>יש הרגל שאתם כבר יודעים שלא עושה לכם טוב?</h1>
-          <p className={s.title2}>או הרגלים שממש בא לכם להכניס לחיים שלכם?</p>
+          <p className={s.title2}>או הרגל שממש בא לכם להכניס לחיים שלכם?</p>
           <p className={s.subtitle}>IN/OUT · חודש של שינוי הרגלים</p>
           <a className={`${s.cta} ${s.heroCta}`} href="#signup">
             {closed ? "השארת פרטים לסבב הבא" : JOIN}
@@ -139,14 +139,14 @@ export default async function InOutPage({
             </p>
           </Box>
 
-          <Box icon="phone" title="מסגרת תומכת">
-            <p className={s.boxText}>צ&apos;ק-אין יומי באפליקציה אישית שמלווה את החודש.</p>
-          </Box>
-
-          <Box icon="group" terra title="קבוצה ותכנים">
+          <Box icon="group" title="קבוצה ותכנים">
             <p className={s.boxText}>
               סרטונים, השראה וכלים פרקטיים שעולים לקבוצת הוואטסאפ של האתגר מדי יום.
             </p>
+          </Box>
+
+          <Box icon="phone" terra title="מסגרת תומכת">
+            <p className={s.boxText}>צ&apos;ק-אין יומי באפליקציה אישית שמלווה לאורך כל הדרך.</p>
           </Box>
 
           <Box icon="check" title="יחד עם מישהו קרוב">
