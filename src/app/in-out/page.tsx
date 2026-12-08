@@ -3,6 +3,7 @@ import Image from "next/image";
 import PrepWeekSignupForm from "@/components/PrepWeekSignupForm";
 import InOutLogo from "@/components/InOutLogo";
 import InOutStickyJoin from "@/components/InOutStickyJoin";
+import MetaPixel from "@/components/MetaPixel";
 import { connection } from "next/server";
 import { isSignupClosed } from "@/lib/inOutRound";
 import s from "./in-out.module.css";
@@ -193,6 +194,7 @@ export default async function InOutPage({
       </div>
 
       {!closed && <InOutStickyJoin heroId="top" formId="signup" label={JOIN} className={s.sticky} />}
+      <MetaPixel />
     </main>
   );
 }

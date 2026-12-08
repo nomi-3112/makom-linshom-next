@@ -1,6 +1,29 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { cleanSource } from "@/lib/signupSource";
+
+declare global {
+  interface Window {
+    fbq?: (...args: unknown[]) => void;
+  }
+}
+
+const SOURCE_KEY = "inout_from";
+
+// המקור מהקישור (?from=a). נשמר גם לזמן הביקור, למקרה שהדף נטען מחדש בלי הפרמטר
+function readSource(): string {
+  try {
+    const fromUrl = cleanSource(new URLSearchParams(window.location.search).get("from"));
+    if (fromUrl) {
+      sessionStorage.setItem(SOURCE_KEY, fromUrl);
+      return fromUrl;
+    }
+    return cleanSource(sessionStorage.getItem(SOURCE_KEY));
+  } catch {
+    return "";
+  }
+}
 
 // קבוצת הוואטסאפ של מחזור ינואר
 const WHATSAPP_GROUP_URL = "https://chat.whatsapp.com/BwPfF8jCBR4HNOTqMeiXWw";
@@ -16,6 +39,10 @@ const PrepWeekSignupForm = ({ nextRound = false }: { nextRound?: boolean }) => {
   const [savedForNext, setSavedForNext] = useState(nextRound);
   const [errorText, setErrorText] = useState("");
   const [popupOpen, setPopupOpen] = useState(false);
+  // שומר את המקור כבר בכניסה לדף, וקורא אותו שוב בזמן השליחה
+  useEffect(() => {
+    readSource();
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -30,7 +57,7 @@ const PrepWeekSignupForm = ({ nextRound = false }: { nextRound?: boolean }) => {
       const res = await fetch("/api/prep-week-signup", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, phone, email, website, round: nextRound ? "next" : "current" }),
+        body: JSON.stringify({ name, phone, email, website, source: readSource(), round: nextRound ? "next" : "current" }),
       });
       const data = await res.json();
       if (!res.ok || !data.success) {
@@ -40,6 +67,8 @@ const PrepWeekSignupForm = ({ nextRound = false }: { nextRound?: boolean }) => {
       const forNext = nextRound || data.round === "next";
       setSavedForNext(forNext);
       setStatus("success");
+      // מטא סופרת ליד רק אחרי שההרשמה נשמרה בהצלחה
+      window.fbq?.("track", "Lead", { content_name: "IN/OUT signup" });
       // חלון קופץ עם ההזמנה לקבוצה, כדי שאף אחד לא יפספס אותה
       if (!forNext) setPopupOpen(true);
     } catch (err) {

@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import { isSignupClosed } from "@/lib/inOutRound";
+import { cleanSource, sourceLabel } from "@/lib/signupSource";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
@@ -19,15 +20,21 @@ async function addToSheet(name: string, phone: string, email: string) {
   if (!res.ok || text.trim() !== "ok") throw new Error(`Sheet webhook answered: ${text.slice(0, 200)}`);
 }
 
-async function notifyByEmail(name: string, phone: string, email: string, nextRound: boolean) {
+async function notifyByEmail(name: string, phone: string, email: string, nextRound: boolean, source: string) {
+  const sourceLine = source
+    ? `מקור: ${sourceLabel(source)} (from=${source})`
+    : "מקור: לא הגיע מקישור של מודעה";
+  const subjectSource = source ? ` · מקור ${sourceLabel(source)}` : "";
   const { error } = await resend.emails.send({
     from: "מקום לנשום <idan@makom-linshom.com>",
     to: NOTIFY,
     replyTo: email,
-    subject: nextRound ? `IN/OUT, רשימה לסבב הבא: ${name}` : `הרשמה למחזור ינואר של IN/OUT: ${name}`,
+    subject: nextRound
+      ? `IN/OUT, רשימה לסבב הבא: ${name}${subjectSource}`
+      : `הרשמה למחזור ינואר של IN/OUT: ${name}${subjectSource}`,
     text: nextRound
-      ? `מישהו השאיר פרטים לסבב הבא של אתגר ההרגלים (ההרשמה למחזור ינואר סגורה):\n\nשם: ${name}\nטלפון: ${phone}\nמייל: ${email}`
-      : `הרשמה חדשה למחזור ינואר של אתגר ההרגלים:\n\nשם: ${name}\nטלפון: ${phone}\nמייל: ${email}`,
+      ? `מישהו השאיר פרטים לסבב הבא של אתגר ההרגלים (ההרשמה למחזור ינואר סגורה):\n\nשם: ${name}\nטלפון: ${phone}\nמייל: ${email}\n${sourceLine}`
+      : `הרשמה חדשה למחזור ינואר של אתגר ההרגלים:\n\nשם: ${name}\nטלפון: ${phone}\nמייל: ${email}\n${sourceLine}`,
   });
   if (error) throw error;
 }
@@ -35,6 +42,7 @@ async function notifyByEmail(name: string, phone: string, email: string, nextRou
 export async function POST(request: Request) {
   const body = await request.json();
   const { name, phone, email, website, round } = body;
+  const source = cleanSource(body.source);
   // אחרי מועד הסגירה כל פנייה נרשמת לסבב הבא, גם אם הדף נטען לפני הסגירה
   const nextRound = round === "next" || isSignupClosed();
 
@@ -61,10 +69,11 @@ export async function POST(request: Request) {
   // מספיק שאחד מהשניים הצליח כדי שההרשמה לא תלך לאיבוד
   // הלשונית הראשית בגיליון שייכת למשתתפי פיילוט 2. כל ההרשמות מעכשיו (מחזור ינואר, ומי שישאיר פרטים
   // אחרי שההרשמה לינואר תיסגר) מקבלות את הסימון, וסקריפט הגיליון מעביר אותן ללשונית "סבב הבא - מתעניינים"
-  const sheetName = `[סבב הבא] ${name}`;
+  // המקור נכתב ליד השם (למשל "דנה (מקור: א)"), כי סקריפט הגיליון רושם רק תאריך, שם, טלפון ומייל
+  const sheetName = `[סבב הבא] ${name}${source ? ` (מקור: ${sourceLabel(source)})` : ""}`;
   const [sheet, mail] = await Promise.allSettled([
     addToSheet(sheetName, phone, email),
-    notifyByEmail(name, phone, email, nextRound),
+    notifyByEmail(name, phone, email, nextRound, source),
   ]);
   if (sheet.status === "rejected") console.error("Sheet append failed:", sheet.reason);
   if (mail.status === "rejected") console.error("Resend send failed:", mail.reason);
