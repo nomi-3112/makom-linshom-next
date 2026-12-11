@@ -10,6 +10,10 @@ export const metadata: Metadata = {
     locale: "he_IL",
     type: "website",
   },
+  // אימות הדומיין makom-linshom.com בעסק "Makom Linshom" במטא (11.12.2026)
+  other: {
+    "facebook-domain-verification": "zf59k2fkfmhz91li4kswnu9mga1zw8",
+  },
 };
 
 export default function RootLayout({
