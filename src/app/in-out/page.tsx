@@ -3,6 +3,7 @@ import Image from "next/image";
 import PrepWeekSignupForm from "@/components/PrepWeekSignupForm";
 import InOutLogo from "@/components/InOutLogo";
 import InOutStickyJoin from "@/components/InOutStickyJoin";
+import IdanVideo from "@/components/IdanVideo";
 import MetaPixel from "@/components/MetaPixel";
 import { connection } from "next/server";
 import { isSignupClosed } from "@/lib/inOutRound";
@@ -110,6 +111,10 @@ export default async function InOutPage({
       </section>
 
       <div className={s.wrap}>
+        <section className={s.video} aria-label="עידן מספר איך נולד האתגר">
+          <IdanVideo src="/in-out/idan-v2.mp4" poster="/in-out/idan-v1.jpg" />
+        </section>
+
         <section className={s.about}>
           <p>
             נבחן את ההרגלים שאנחנו מקיימים ואת ההשפעה שלהם על מצב הרוח, האנרגיה ותחושת הרווחה שלנו,

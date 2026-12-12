@@ -121,6 +121,11 @@
   vertical-align: 2px;
 }
 
+/* ---------- הסרטון של עידן ---------- */
+.video {
+  padding: 34px 24px 0;
+}
+
 /* ---------- פסקת פתיחה ---------- */
 .about {
   text-align: center;
