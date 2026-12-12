@@ -39,6 +39,43 @@ async function notifyByEmail(name: string, phone: string, email: string, nextRou
   if (error) throw error;
 }
 
+const WHATSAPP_GROUP_URL = "https://chat.whatsapp.com/BwPfF8jCBR4HNOTqMeiXWw";
+
+const escapeHtml = (s: string) =>
+  s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+// אישור הרשמה למי שנרשמה (רק למחזור הנוכחי; מי שהשאירה פרטים לסבב הבא לא מקבלת הזמנה לקבוצה של ינואר)
+async function confirmToSubscriber(name: string, email: string) {
+  const text = `היי ${name},
+
+נרשמת לאתגר IN/OUT לשינוי הרגלים, ואנחנו שמחים שבחרת להצטרף.
+
+ימי ההכנה מתחילים ביום ראשון 27.12. כל התכנים יגיעו בקבוצת הוואטסאפ של האתגר, ולכן כדאי להצטרף אליה כבר עכשיו:
+${WHATSAPP_GROUP_URL}
+
+נשמח לענות לכל שאלה, אפשר להשיב למייל הזה.
+
+עידן ונעמי
+מקום לנשום`;
+  const html = `<div dir="rtl" style="font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.7;color:#2a2a2a;max-width:520px;margin:0 auto;text-align:right">
+<p>היי ${escapeHtml(name)},</p>
+<p>נרשמת לאתגר IN/OUT לשינוי הרגלים, ואנחנו שמחים שבחרת להצטרף.</p>
+<p>ימי ההכנה מתחילים ביום ראשון 27.12. כל התכנים יגיעו בקבוצת הוואטסאפ של האתגר, ולכן כדאי להצטרף אליה כבר עכשיו:</p>
+<p style="text-align:center;margin:28px 0"><a href="${WHATSAPP_GROUP_URL}" style="background:#EEA942;color:#2a2a2a;text-decoration:none;font-weight:bold;padding:13px 28px;border-radius:999px;display:inline-block">הצטרפות לקבוצת הוואטסאפ</a></p>
+<p>נשמח לענות לכל שאלה, אפשר להשיב למייל הזה.</p>
+<p>עידן ונעמי<br>מקום לנשום</p>
+</div>`;
+  const { error } = await resend.emails.send({
+    from: "מקום לנשום <idan@makom-linshom.com>",
+    to: email,
+    replyTo: "eidanpeleg@gmail.com",
+    subject: "נרשמת לאתגר IN/OUT לשינוי הרגלים",
+    text,
+    html,
+  });
+  if (error) throw error;
+}
+
 export async function POST(request: Request) {
   const body = await request.json();
   const { name, phone, email, website, round } = body;
@@ -71,12 +108,15 @@ export async function POST(request: Request) {
   // אחרי שההרשמה לינואר תיסגר) מקבלות את הסימון, וסקריפט הגיליון מעביר אותן ללשונית "סבב הבא - מתעניינים"
   // המקור נכתב ליד השם (למשל "דנה (מקור: א)"), כי סקריפט הגיליון רושם רק תאריך, שם, טלפון ומייל
   const sheetName = `[סבב הבא] ${name}${source ? ` (מקור: ${sourceLabel(source)})` : ""}`;
-  const [sheet, mail] = await Promise.allSettled([
+  const [sheet, mail, confirm] = await Promise.allSettled([
     addToSheet(sheetName, phone, email),
     notifyByEmail(name, phone, email, nextRound, source),
+    nextRound ? Promise.resolve() : confirmToSubscriber(name, email),
   ]);
   if (sheet.status === "rejected") console.error("Sheet append failed:", sheet.reason);
   if (mail.status === "rejected") console.error("Resend send failed:", mail.reason);
+  // כישלון באישור למשתתפת לא מפיל את ההרשמה (הפרטים כבר אצלנו)
+  if (confirm.status === "rejected") console.error("Confirmation email failed:", confirm.reason);
 
   if (sheet.status === "rejected" && mail.status === "rejected") {
     return NextResponse.json(
