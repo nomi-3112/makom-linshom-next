@@ -26,7 +26,7 @@ function readSource(): string {
 }
 
 // קבוצת הוואטסאפ של מחזור ינואר
-const WHATSAPP_GROUP_URL = "https://chat.whatsapp.com/BwPfF8jCBR4HNOTqMeiXWw";
+const WHATSAPP_GROUP_URL = "https://chat.whatsapp.com/BMKCDASSD6p4N3AgGrTpze?s=cl&p=i&iam=2";
 const IDAN_WHATSAPP_URL = "https://wa.me/972507341685";
 
 // nextRound: ההרשמה לסבב הנוכחי נסגרה, הטופס אוסף פרטים לסבב הבא

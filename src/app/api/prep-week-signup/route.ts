@@ -39,7 +39,7 @@ async function notifyByEmail(name: string, phone: string, email: string, nextRou
   if (error) throw error;
 }
 
-const WHATSAPP_GROUP_URL = "https://chat.whatsapp.com/BwPfF8jCBR4HNOTqMeiXWw";
+const WHATSAPP_GROUP_URL = "https://chat.whatsapp.com/BMKCDASSD6p4N3AgGrTpze?s=cl&p=i&iam=2";
 
 const escapeHtml = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -61,7 +61,7 @@ ${WHATSAPP_GROUP_URL}
 <p>היי ${escapeHtml(name)},</p>
 <p>נרשמת לאתגר IN/OUT לשינוי הרגלים, ואנחנו שמחים שבחרת להצטרף.</p>
 <p>ימי ההכנה מתחילים ביום ראשון 27.12. כל התכנים יגיעו בקבוצת הוואטסאפ של האתגר, ולכן כדאי להצטרף אליה כבר עכשיו:</p>
-<p style="text-align:center;margin:28px 0"><a href="${WHATSAPP_GROUP_URL}" style="background:#EEA942;color:#2a2a2a;text-decoration:none;font-weight:bold;padding:13px 28px;border-radius:999px;display:inline-block">הצטרפות לקבוצת הוואטסאפ</a></p>
+<p style="text-align:center;margin:28px 0"><a href="${escapeHtml(WHATSAPP_GROUP_URL)}" style="background:#EEA942;color:#2a2a2a;text-decoration:none;font-weight:bold;padding:13px 28px;border-radius:999px;display:inline-block">הצטרפות לקבוצת הוואטסאפ</a></p>
 <p>נשמח לענות לכל שאלה, אפשר להשיב למייל הזה.</p>
 <p>עידן ונעמי<br>מקום לנשום</p>
 </div>`;
