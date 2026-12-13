@@ -7,3 +7,6 @@ export const isSignupClosed = (now: Date = new Date()) => {
   const closesAt = SIGNUP_CLOSES_AT;
   return closesAt !== null && now.getTime() >= closesAt.getTime();
 };
+
+// השם של המחזור באפליקציה (challenge.makom-linshom.com). במחזור חדש מחליפים גם כאן
+export const SIGNUP_ROUND = "2027-01";

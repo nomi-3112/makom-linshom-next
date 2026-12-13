@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
-import { isSignupClosed } from "@/lib/inOutRound";
+import { isSignupClosed, SIGNUP_ROUND } from "@/lib/inOutRound";
 import { cleanSource, sourceLabel } from "@/lib/signupSource";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
@@ -76,6 +76,31 @@ ${WHATSAPP_GROUP_URL}
   if (error) throw error;
 }
 
+// רק מי שנרשמו לאתגר יכולים להירשם לאפליקציה, לכן כל הרשמה עוברת לרשימה שלה (מסלול /api/signups בפרויקט האפליקציה)
+async function addToApp(name: string, phone: string, email: string) {
+  const send = async () => {
+    const res = await fetch("https://challenge.makom-linshom.com/api/signups", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${process.env.SIGNUPS_KEY ?? ""}` },
+      body: JSON.stringify({ round: SIGNUP_ROUND, name, phone, email }),
+      signal: AbortSignal.timeout(4000),
+    });
+    if (!res.ok) throw new Error(`App answered ${res.status}`);
+  };
+  try {
+    await send().catch(send);
+  } catch (e) {
+    // ההרשמה עצמה נשמרה בגיליון ובמייל. רק צריך להוסיף את השם לאפליקציה ביד
+    await resend.emails.send({
+      from: "מקום לנשום <idan@makom-linshom.com>",
+      to: NOTIFY[0],
+      subject: `להוסיף ידנית לאפליקציה: ${name}`,
+      text: `ההרשמה של ${name} (${email}) נקלטה כרגיל, אבל לא עברה לרשימת הנרשמים של האפליקציה. אפשר להוסיף ידנית בדף הניהול: https://challenge.makom-linshom.com/admin#access`,
+    });
+    throw e;
+  }
+}
+
 export async function POST(request: Request) {
   const body = await request.json();
   const { name, phone, email, website, round } = body;
@@ -108,15 +133,17 @@ export async function POST(request: Request) {
   // אחרי שההרשמה לינואר תיסגר) מקבלות את הסימון, וסקריפט הגיליון מעביר אותן ללשונית "סבב הבא - מתעניינים"
   // המקור נכתב ליד השם (למשל "דנה (מקור: א)"), כי סקריפט הגיליון רושם רק תאריך, שם, טלפון ומייל
   const sheetName = `[סבב הבא] ${name}${source ? ` (מקור: ${sourceLabel(source)})` : ""}`;
-  const [sheet, mail, confirm] = await Promise.allSettled([
+  const [sheet, mail, confirm, app] = await Promise.allSettled([
     addToSheet(sheetName, phone, email),
     notifyByEmail(name, phone, email, nextRound, source),
     nextRound ? Promise.resolve() : confirmToSubscriber(name, email),
+    nextRound ? Promise.resolve() : addToApp(name, phone, email),
   ]);
   if (sheet.status === "rejected") console.error("Sheet append failed:", sheet.reason);
   if (mail.status === "rejected") console.error("Resend send failed:", mail.reason);
   // כישלון באישור למשתתפת לא מפיל את ההרשמה (הפרטים כבר אצלנו)
   if (confirm.status === "rejected") console.error("Confirmation email failed:", confirm.reason);
+  if (app.status === "rejected") console.error("Adding to the app's signup list failed:", app.reason);
 
   if (sheet.status === "rejected" && mail.status === "rejected") {
     return NextResponse.json(
