@@ -26,8 +26,32 @@ function readSource(): string {
 }
 
 // קבוצת הוואטסאפ של מחזור ינואר
-const WHATSAPP_GROUP_URL = "https://chat.whatsapp.com/BMKCDASSD6p4N3AgGrTpze?s=cl&p=i&iam=2";
+const WHATSAPP_GROUP_URL = "https://chat.whatsapp.com/BMKCDASSD6p4N3AgGrTpze";
 const IDAN_WHATSAPP_URL = "https://wa.me/972507341685";
+
+// מעתיק טקסט. בדפדפנים הפנימיים של אינסטגרם/פייסבוק navigator.clipboard לפעמים חסום, ואז נעזרים בשדה זמני
+async function copyText(text: string): Promise<boolean> {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    try {
+      const box = document.createElement("textarea");
+      box.value = text;
+      box.setAttribute("readonly", "");
+      box.style.position = "fixed";
+      box.style.opacity = "0";
+      document.body.appendChild(box);
+      box.select();
+      box.setSelectionRange(0, text.length);
+      const ok = document.execCommand("copy");
+      box.remove();
+      return ok;
+    } catch {
+      return false;
+    }
+  }
+}
 
 // nextRound: ההרשמה לסבב הנוכחי נסגרה, הטופס אוסף פרטים לסבב הבא
 const PrepWeekSignupForm = ({ nextRound = false }: { nextRound?: boolean }) => {
@@ -213,6 +237,13 @@ const PrepWeekSignupForm = ({ nextRound = false }: { nextRound?: boolean }) => {
 // חלון שקופץ מיד אחרי ההרשמה: מאשר אותה ומזמין להצטרף לקבוצת הוואטסאפ
 const JoinGroupPopup = ({ onClose }: { onClose: () => void }) => {
   const joinRef = useRef<HTMLAnchorElement>(null);
+  // "ok" = הועתק, "failed" = ההעתקה נחסמה ואז מציגים את הקישור עצמו לסימון ידני
+  const [copied, setCopied] = useState<"" | "ok" | "failed">("");
+  const copy = async () => {
+    const ok = await copyText(WHATSAPP_GROUP_URL);
+    setCopied(ok ? "ok" : "failed");
+    if (ok) setTimeout(() => setCopied(""), 2500);
+  };
 
   useEffect(() => {
     joinRef.current?.focus();
@@ -277,6 +308,26 @@ const JoinGroupPopup = ({ onClose }: { onClose: () => void }) => {
         >
           הצטרפות לקבוצת הוואטסאפ
         </a>
+        <p className="mb-3 text-sm leading-relaxed opacity-85">
+          אם הקישור לא נפתח (למשל בווטסאפ עסקי): אפשר לשלוח את הקישור לעצמך בתוך הווטסאפ שבו רוצים להצטרף
+          וללחוץ עליו משם, או לכתוב לנו ונצרף אותך.
+        </p>
+        <button
+          type="button"
+          onClick={copy}
+          className="mb-4 rounded-full px-5 py-2.5 text-[15px] font-bold"
+          style={{ background: "#f6f2ea", color: "#2a2a2a", border: "1px solid #e4dccb" }}
+        >
+          {copied === "ok" ? "הקישור הועתק ✓" : "העתקת הקישור לקבוצה"}
+        </button>
+        <p aria-live="polite" className="sr-only">
+          {copied === "ok" ? "הקישור הועתק" : ""}
+        </p>
+        {copied === "failed" && (
+          <p className="mb-3 text-sm leading-relaxed" dir="ltr" style={{ userSelect: "all", wordBreak: "break-all" }}>
+            {WHATSAPP_GROUP_URL}
+          </p>
+        )}
         <p className="text-sm opacity-85">
           יש שאלה? אפשר לכתוב לעידן ישירות{" "}
           <a href={IDAN_WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="underline">

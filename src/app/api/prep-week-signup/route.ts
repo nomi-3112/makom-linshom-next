@@ -39,7 +39,10 @@ async function notifyByEmail(name: string, phone: string, email: string, nextRou
   if (error) throw error;
 }
 
-const WHATSAPP_GROUP_URL = "https://chat.whatsapp.com/BMKCDASSD6p4N3AgGrTpze?s=cl&p=i&iam=2";
+const WHATSAPP_GROUP_URL = "https://chat.whatsapp.com/BMKCDASSD6p4N3AgGrTpze";
+// עזרה למי שהקישור לא נפתח לו (ווטסאפ עסקי). הנוסח של נעמי, 19.12.2026
+const GROUP_LINK_HELP =
+  "אם הקישור לא נפתח (למשל בווטסאפ עסקי): אפשר לשלוח את הקישור לעצמך בתוך הווטסאפ שבו רוצים להצטרף וללחוץ עליו משם, או לכתוב לנו ונצרף אותך. זה הקישור להעתקה:";
 
 const escapeHtml = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -53,6 +56,9 @@ async function confirmToSubscriber(name: string, email: string) {
 ימי ההכנה מתחילים ביום ראשון 27.12. כל התכנים יגיעו בקבוצת הוואטסאפ של האתגר, ולכן כדאי להצטרף אליה כבר עכשיו:
 ${WHATSAPP_GROUP_URL}
 
+${GROUP_LINK_HELP}
+${WHATSAPP_GROUP_URL}
+
 נשמח לענות לכל שאלה, אפשר להשיב למייל הזה.
 
 עידן ונעמי
@@ -62,6 +68,7 @@ ${WHATSAPP_GROUP_URL}
 <p>נרשמת לאתגר IN/OUT לשינוי הרגלים, ואנחנו שמחים שבחרת להצטרף.</p>
 <p>ימי ההכנה מתחילים ביום ראשון 27.12. כל התכנים יגיעו בקבוצת הוואטסאפ של האתגר, ולכן כדאי להצטרף אליה כבר עכשיו:</p>
 <p style="text-align:center;margin:28px 0"><a href="${escapeHtml(WHATSAPP_GROUP_URL)}" style="background:#EEA942;color:#2a2a2a;text-decoration:none;font-weight:bold;padding:13px 28px;border-radius:999px;display:inline-block">הצטרפות לקבוצת הוואטסאפ</a></p>
+<p style="font-size:14px;color:#555">${GROUP_LINK_HELP}<br><span dir="ltr" style="word-break:break-all">${escapeHtml(WHATSAPP_GROUP_URL)}</span></p>
 <p>נשמח לענות לכל שאלה, אפשר להשיב למייל הזה.</p>
 <p>עידן ונעמי<br>מקום לנשום</p>
 </div>`;
