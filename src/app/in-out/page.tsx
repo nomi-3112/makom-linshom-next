@@ -187,6 +187,11 @@ export default async function InOutPage({
           <PrepWeekSignupForm nextRound={closed} />
         </section>
 
+        <p className={s.disclaimer}>
+          האתגר מציע כלים והתנסות בשינוי הרגלים יומיומיים, והוא לא מיועד לטיפול בהתמכרויות שדורשות
+          ליווי רפואי או טיפולי. אם זה המצב אצלכם, חשוב לעשות את השינוי לצד גורם מקצועי מתאים.
+        </p>
+
         <footer className={s.footer}>
           <Image
             src="/logo.png"

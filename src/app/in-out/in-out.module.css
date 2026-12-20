@@ -288,6 +288,14 @@
   opacity: 0.9;
 }
 
+.disclaimer {
+  margin: 18px 28px 0;
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.7;
+  color: #5a5a5a;
+}
+
 .footer {
   display: flex;
   justify-content: center;
