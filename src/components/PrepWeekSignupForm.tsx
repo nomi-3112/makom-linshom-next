@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { cleanSource } from "@/lib/signupSource";
+import { copyText } from "@/lib/copyText";
 
 declare global {
   interface Window {
@@ -28,30 +29,6 @@ function readSource(): string {
 // קבוצת הוואטסאפ של מחזור ינואר
 const WHATSAPP_GROUP_URL = "https://chat.whatsapp.com/BMKCDASSD6p4N3AgGrTpze";
 const IDAN_WHATSAPP_URL = "https://wa.me/972507341685";
-
-// מעתיק טקסט. בדפדפנים הפנימיים של אינסטגרם/פייסבוק navigator.clipboard לפעמים חסום, ואז נעזרים בשדה זמני
-async function copyText(text: string): Promise<boolean> {
-  try {
-    await navigator.clipboard.writeText(text);
-    return true;
-  } catch {
-    try {
-      const box = document.createElement("textarea");
-      box.value = text;
-      box.setAttribute("readonly", "");
-      box.style.position = "fixed";
-      box.style.opacity = "0";
-      document.body.appendChild(box);
-      box.select();
-      box.setSelectionRange(0, text.length);
-      const ok = document.execCommand("copy");
-      box.remove();
-      return ok;
-    } catch {
-      return false;
-    }
-  }
-}
 
 // nextRound: ההרשמה לסבב הנוכחי נסגרה, הטופס אוסף פרטים לסבב הבא
 const PrepWeekSignupForm = ({ nextRound = false }: { nextRound?: boolean }) => {

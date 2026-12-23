@@ -337,3 +337,21 @@
     transition: none;
   }
 }
+
+/* כפתור "להזמין מישהו" בתיבה "יחד עם מישהו קרוב" */
+.inviteBtn {
+  margin-top: 14px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: 1.5px solid #41624c;
+  background: transparent;
+  color: #41624c;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.inviteBtn:hover {
+  background: hsl(140 20% 32% / 0.08);
+}

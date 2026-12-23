@@ -4,6 +4,7 @@ import PrepWeekSignupForm from "@/components/PrepWeekSignupForm";
 import InOutLogo from "@/components/InOutLogo";
 import InOutStickyJoin from "@/components/InOutStickyJoin";
 import IdanVideo from "@/components/IdanVideo";
+import InviteFriend from "@/components/InviteFriend";
 import MetaPixel from "@/components/MetaPixel";
 import { connection } from "next/server";
 import { isSignupClosed } from "@/lib/inOutRound";
@@ -159,6 +160,7 @@ export default async function InOutPage({
             <p className={s.boxText}>
               ממליצים להירשם עם חבר או חברה, בן או בת זוג, קרוב משפחה ולהיות שותפים לדרך.
             </p>
+            {!closed && <InviteFriend className={s.inviteBtn} />}
           </Box>
         </section>
       </div>

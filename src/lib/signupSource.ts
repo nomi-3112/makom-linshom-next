@@ -1,6 +1,7 @@
 // מאיפה הגיע הנרשם: הפרמטר from בקישור של המודעה (למשל ?from=a לקבוצת מודעות א')
 
-const NAMES: Record<string, string> = { a: "א", b: "ב" };
+// friend = הגיע מהקישור שמשתתף שלח לחבר (כפתור "להזמין מישהו" בדף /in-out)
+const NAMES: Record<string, string> = { a: "א", b: "ב", friend: "הזמנת חבר" };
 
 // משאיר רק אותיות לטיניות, ספרות, מקף וקו תחתון, כדי שאי אפשר יהיה להכניס דרך הקישור טקסט חופשי לגיליון ולמייל
 export function cleanSource(raw: unknown): string {
