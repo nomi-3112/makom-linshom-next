@@ -21,13 +21,13 @@ export const metadata: Metadata = {
     url: "https://makom-linshom.com/in-out",
     locale: "he_IL",
     type: "website",
-    images: [{ url: "https://makom-linshom.com/in-out/og.png", width: 1200, height: 630, alt: "IN/OUT - אתגר לשינוי הרגלים" }],
+    images: [{ url: "https://makom-linshom.com/in-out/og-logo.png", width: 1200, height: 1200, alt: "IN/OUT - אתגר לשינוי הרגלים" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "IN/OUT - אתגר לשינוי הרגלים",
     description: "חודש של שינוי הרגלים במסגרת משותפת. ההשתתפות ללא עלות.",
-    images: ["https://makom-linshom.com/in-out/og.png"],
+    images: ["https://makom-linshom.com/in-out/og-logo.png"],
   },
 };
 
