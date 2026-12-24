@@ -14,6 +14,21 @@ export const metadata: Metadata = {
   title: "IN/OUT: חודש של שינוי הרגלים | מקום לנשום",
   description:
     "ההרשמה למחזור ינואר פתוחה. ימי הכנה ודיוק מ-27.12, ואחריהם 30 ימים של שינוי הרגלים במסגרת משותפת. ההשתתפות ללא עלות.",
+  // כך הקישור נראה כשמשתפים אותו (ווטסאפ, פייסבוק)
+  openGraph: {
+    title: "IN/OUT - אתגר לשינוי הרגלים",
+    description: "חודש של שינוי הרגלים במסגרת משותפת. ההשתתפות ללא עלות.",
+    url: "https://makom-linshom.com/in-out",
+    locale: "he_IL",
+    type: "website",
+    images: [{ url: "https://makom-linshom.com/in-out/og.png", width: 1200, height: 630, alt: "IN/OUT - אתגר לשינוי הרגלים" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "IN/OUT - אתגר לשינוי הרגלים",
+    description: "חודש של שינוי הרגלים במסגרת משותפת. ההשתתפות ללא עלות.",
+    images: ["https://makom-linshom.com/in-out/og.png"],
+  },
 };
 
 const JOIN = "אני רוצה להצטרף";
